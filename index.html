@@ -7,10 +7,10 @@
   <style>
     :root {
       --navy: #0b192c;
-      --blue: #164272;
+      --blue: #154372;
       --blue-soft: #eaf2fb;
       --green: #12944a;
-      --bg: #f1f5f9;
+      --bg: #eef2f7;
       --white: #ffffff;
       --text: #0f172a;
       --border: #cbd5e1;
@@ -23,27 +23,32 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
-      font-weight: 700;
+      font-weight: 800;
+      -webkit-tap-highlight-color: rgba(21, 67, 114, 0.25);
     }
 
     body {
       background: var(--bg);
       color: var(--text);
-      font-size: 15px;
+      font-size: 15.5px;
       line-height: 1.55;
-      padding-bottom: 100px;
+      padding-bottom: 105px;
     }
 
-    /* Header / Hero */
+    button, input, textarea {
+      touch-action: manipulation;
+    }
+
+    /* Hero Header */
     .hero {
       background: linear-gradient(135deg, var(--navy), var(--blue));
       color: var(--white);
-      padding: 28px 18px;
+      padding: 28px 16px;
       border-bottom: 4px solid var(--green);
     }
 
     .hero-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       text-align: center;
     }
@@ -51,17 +56,17 @@
     .badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       color: var(--white);
       padding: 6px 16px;
       border-radius: 999px;
       font-size: 13.5px;
-      font-weight: 800;
-      margin-bottom: 12px;
+      font-weight: 900;
+      margin-bottom: 10px;
     }
 
     .hero h1 {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 900;
       margin-bottom: 8px;
       letter-spacing: 0.2px;
@@ -69,10 +74,10 @@
 
     .hero-sub {
       font-size: 15px;
-      font-weight: 700;
-      max-width: 740px;
-      margin: 0 auto 18px;
-      color: #e2e8f0;
+      font-weight: 800;
+      max-width: 760px;
+      margin: 0 auto 16px;
+      color: #f1f5f9;
     }
 
     .meta-row {
@@ -80,7 +85,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .meta-box {
@@ -89,12 +94,12 @@
       padding: 8px 14px;
       border-radius: 10px;
       font-size: 14px;
-      font-weight: 800;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+      font-weight: 900;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
     }
 
     .search-wrap {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
     }
 
@@ -105,35 +110,42 @@
       border: 2px solid var(--white);
       background: var(--white);
       color: var(--text);
-      font-size: 15.5px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       outline: none;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
     }
 
     /* Main Container */
     .main {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 18px 16px;
     }
 
-    /* Filter Tabs */
+    /* Category Filter Tabs */
     .tabs {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
     }
 
     .tab-btn {
+      flex-shrink: 0;
       padding: 10px 14px;
       border-radius: 10px;
       border: 2px solid var(--border);
       background: var(--white);
       color: var(--text);
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
     }
 
@@ -150,7 +162,7 @@
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 18px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
 
     .cat-head {
@@ -167,7 +179,7 @@
       height: 44px;
       border-radius: 10px;
       background: var(--blue-soft);
-      border: 1px solid #bfdbfe;
+      border: 1.5px solid #93c5fd;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -176,14 +188,14 @@
     }
 
     .cat-head h2 {
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 900;
       color: var(--navy);
     }
 
     .cat-head p {
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: #334155;
       margin-top: 2px;
     }
@@ -201,38 +213,43 @@
     }
 
     .srv-card {
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 12px;
       padding: 14px;
       background: #f8fafc;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+    }
+
+    .srv-card.is-picked {
+      border-color: var(--green);
+      background: #f0fdf4;
     }
 
     .srv-title {
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--text);
       margin-bottom: 4px;
     }
 
     .srv-doc {
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: #334155;
     }
 
     .srv-btn {
-      align-self: flex-start;
-      padding: 8px 14px;
-      border-radius: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
       border: 2px solid var(--blue);
       background: var(--white);
       color: var(--blue);
-      font-size: 13.5px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 900;
       cursor: pointer;
     }
 
@@ -242,7 +259,7 @@
       color: var(--white);
     }
 
-    /* Inquiry & Support Section */
+    /* Inquiry Panel */
     .panel {
       background: var(--white);
       border: 2px solid var(--navy);
@@ -253,7 +270,7 @@
     }
 
     .panel h2 {
-      font-size: 20px;
+      font-size: 19.5px;
       font-weight: 900;
       color: var(--navy);
       margin-bottom: 6px;
@@ -261,7 +278,7 @@
 
     .panel-desc {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       color: #334155;
       margin-bottom: 14px;
     }
@@ -276,11 +293,11 @@
     .chip {
       background: var(--blue-soft);
       color: var(--navy);
-      border: 1px solid #93c5fd;
+      border: 1.5px solid #93c5fd;
       padding: 6px 12px;
       border-radius: 8px;
       font-size: 13.5px;
-      font-weight: 800;
+      font-weight: 900;
     }
 
     .field {
@@ -290,7 +307,7 @@
     .field label {
       display: block;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--text);
       margin-bottom: 5px;
     }
@@ -302,7 +319,7 @@
       border: 2px solid var(--border);
       border-radius: 10px;
       font-size: 14.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text);
       outline: none;
     }
@@ -318,6 +335,24 @@
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(18, 148, 74, 0.3);
+    }
+
+    /* Fee Segregation & Legal Box */
+    .fee-box {
+      background: var(--white);
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    .fee-box h3 {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--bg);
     }
 
     /* Recording Notice & Support */
@@ -338,7 +373,7 @@
 
     .notice-box p {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       color: #78350f;
     }
 
@@ -346,7 +381,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     @media (min-width: 680px) {
@@ -380,7 +415,7 @@
 
     .info-list li {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       color: #1e293b;
     }
 
@@ -403,7 +438,7 @@
 
     .sticky-bar span {
       font-size: 14.5px;
-      font-weight: 800;
+      font-weight: 900;
     }
 
     .sticky-btn {
@@ -437,7 +472,7 @@
           type="text"
           id="searchBox"
           placeholder="சேவையைத் தேடுங்கள் (உதா: சாதி, வருமானம், பட்டா, ஆதார், பான், ரேஷன், முதியோர், கடன்)..."
-          onkeyup="renderAll()"
+          oninput="renderAll()"
         />
       </div>
     </div>
@@ -445,19 +480,18 @@
 
   <main class="main">
     <div class="tabs" id="tabBar">
-      <button class="tab-btn active" onclick="setCategory('all', this)">அனைத்துப் பிரிவுகள் (7)</button>
-      <button class="tab-btn" onclick="setCategory('revenue', this)">வருவாய் & இ-சேவை</button>
-      <button class="tab-btn" onclick="setCategory('land', this)">நிலம் & ஆவணங்கள்</button>
-      <button class="tab-btn" onclick="setCategory('welfare', this)">சமூக நலம் & உதவித்தொகை</button>
-      <button class="tab-btn" onclick="setCategory('id_central', this)">ஆதார் / பான் / ID & மத்திய திட்டம்</button>
-      <button class="tab-btn" onclick="setCategory('ration_civil', this)">ரேஷன் / பிறப்பு-இறப்பு / உழவர்</button>
-      <button class="tab-btn" onclick="setCategory('bills_dtp', this)">பில் / டிக்கெட் / DTP / PF</button>
-      <button class="tab-btn" onclick="setCategory('finance', this)">வங்கி / கடன் / காப்பீடு</button>
+      <button type="button" class="tab-btn active" data-cat="all">அனைத்துப் பிரிவுகள் (7)</button>
+      <button type="button" class="tab-btn" data-cat="revenue">வருவாய் & இ-சேவை</button>
+      <button type="button" class="tab-btn" data-cat="land">நிலம் & ஆவணங்கள்</button>
+      <button type="button" class="tab-btn" data-cat="welfare">சமூக நலம் & உதவித்தொகை</button>
+      <button type="button" class="tab-btn" data-cat="id_central">ஆதார் / பான் / ID & மத்திய திட்டம்</button>
+      <button type="button" class="tab-btn" data-cat="ration_civil">ரேஷன் / பிறப்பு-இறப்பு / உழவர்</button>
+      <button type="button" class="tab-btn" data-cat="bills_dtp">பில் / டிக்கெட் / DTP / PF</button>
+      <button type="button" class="tab-btn" data-cat="finance">வங்கி / கடன் / காப்பீடு</button>
     </div>
 
     <div id="catalogContainer"></div>
 
-    <!-- Booking / Inquiry Form -->
     <section class="panel" id="inquirySection">
       <h2>விரைவு சேவை புக்கிங் / வாடிக்கையாளர் விசாரணை</h2>
       <p class="panel-desc">
@@ -483,22 +517,29 @@
         <textarea id="userNote" rows="2" placeholder="தேவையான சேவை விவரம் அல்லது வருகை நேரம்"></textarea>
       </div>
 
-      <button class="wa-submit" onclick="submitToWhatsApp()">
+      <button type="button" class="wa-submit" id="waSendBtn">
         WhatsApp மூலம் விசாரணை அனுப்பவும் (9600508800)
       </button>
     </section>
 
-    <!-- Call / Communication Recording Notice -->
+    <div class="fee-box">
+      <h3>அரசுக் கட்டணம் & மையச் சேவைக் கட்டணம் — தெளிவான விதிமுறை (Fee Segregation & Legal Rule)</h3>
+      <ul class="info-list">
+        <li>1. அரசுக் கட்டணம் தனி (Government / Statutory Fee): சம்பந்தப்பட்ட அரசுத் துறை, போர்ட்டல், வங்கி அல்லது காப்பீட்டு நிறுவனத்தால் நிர்ணயிக்கப்படும் கட்டணம் தனித்தே கணக்கிடப்படும்; இது எங்கள் மையச் சேவைக் கட்டணத்தில் சேராது.</li>
+        <li>2. எங்கள் மையத்தின் சேவைக் கட்டணம் தனி (Center Service & Processing Fee): ஆவணச் சரிபார்ப்பு, விண்ணப்பப் பூர்த்தி, ஸ்கேன் / பிரிண்ட் / DTP, நேரடி வழிகாட்டுதல் மற்றும் சேவைச் செயலாக்கத்திற்கான கட்டணம் தனித்தே வசூலிக்கப்படும்.</li>
+        <li>3. சட்டரீதியான கட்டண விதி (No Post-Service Fee Dispute): சேவைக்கு முன்பே அல்லது விசாரணையின் போதே கட்டண விவரங்கள் தெளிவுபடுத்தப்படும். விண்ணப்பம் / சேவை தொடங்கிய பிறகோ அல்லது முடிந்த பிறகோ கட்டணத்தைக் காரணம் காட்டி எவ்வித சட்டரீதியான கேள்வி, வாதம் அல்லது தகராறு எழுப்பக் கூடாது.</li>
+      </ul>
+    </div>
+
     <div class="notice-box">
       <h3>அழைப்புகள் & உரையாடல் பதிவு அறிவிப்பு (Call & Communication Recording Notice)</h3>
       <p>
-        சேவைத் தரம், விண்ணப்பத் துல்லியம், வாடிக்கையாளர் பாதுகாப்பு மற்றும் பதிவுப் பராமரிப்பு நோக்கங்களுக்காக
+        சேவைத் தரம், விண்ணப்பத் துல்லியம், கட்டண ஒப்புதல், வாடிக்கையாளர் பாதுகாப்பு மற்றும் பதிவுப் பராமரிப்பு நோக்கங்களுக்காக
         தொலைபேசி அழைப்புகள், குரல் குறிப்புகள் மற்றும் டிஜிட்டல் தொடர்புகள் பதிவு செய்யப்படலாம் (Recorded for Quality & Security).
         எங்கள் சேவைகளைத் தொடர்பு கொள்வதன் மூலம் இந்த அறிவிப்பை நீங்கள் ஏற்றுக்கொள்கிறீர்கள்.
       </p>
     </div>
 
-    <!-- Customer Support & Legal -->
     <div class="support-grid">
       <div class="info-card">
         <h3>Customer Support & உதவி மையம்</h3>
@@ -524,7 +565,7 @@
 
   <div class="sticky-bar">
     <span id="stickyCount">தேர்ந்தெடுத்த சேவைகள்: 0</span>
-    <button class="sticky-btn" onclick="document.getElementById('inquirySection').scrollIntoView({ behavior: 'smooth' })">
+    <button type="button" class="sticky-btn" id="jumpFormBtn">
       விசாரணைக்குச் செல்ல →
     </button>
   </div>
@@ -608,40 +649,4 @@
         services: [
           { name: "மின்சாரக் கட்டணம் & இதர பில் செலுத்துதல்", req: "நுகர்வோர் எண் / பில் விவரம்" },
           { name: "ரயில், பேருந்து & விமான டிக்கெட் முன்பதிவு", req: "பயணிகள் விவரம், பயணம் செய்யும் தேதி & ஊர்" },
-          { name: "EPF / PF சேவைகள் & வேலைவாய்ப்புப் பதிவு", req: "UAN / பதிவு விவரம், ஆதார் & வங்கி கணக்கு" },
-          { name: "கல்லூரி / தேர்வு / அரசு வேலை ஆன்லைன் விண்ணப்பம்", req: "கல்விச் சான்றுகள், புகைப்படம், கையொப்பம்" },
-          { name: "கலர் / பிளாக் ஜெராக்ஸ், பிரிண்ட், ஸ்கேன் & லேமினேஷன்", req: "நேரடி அல்லது WhatsApp ஆவணங்கள்" },
-          { name: "DTP தமிழ் / ஆங்கில டைப்பிங் & விண்ணப்பப் பூர்த்தி", req: "தேவையான விவரங்கள் & குறிப்புகள்" }
-        ]
-      },
-      {
-        id: "finance",
-        icon: "🏦",
-        title: "வங்கி, கடன் ஆலோசனை & காப்பீட்டுச் சேவைகள்",
-        desc: "தனிநபர்/வணிக/வாகனக் கடன் விசாரணை, FASTag & இன்சூரன்ஸ்",
-        services: [
-          { name: "தனிநபர் கடன் விசாரணை (Personal Loan Inquiry)", req: "ஆதார், பான், வருமானம் / வங்கி விவரம்" },
-          { name: "வணிகக் கடன் & வாகனக் கடன் விசாரணை", req: "ஆதார், பான், தொழில் / வாகன விவரம்" },
-          { name: "இருசக்கர & நான்கு சக்கர வாகன இன்சூரன்ஸ்", req: "வாகன RC நகல், முந்தைய பாலிசி விவரம்" },
-          { name: "புதிய FASTag & AePS வங்கிச் சேவைகள்", req: "RC / ஆதார், கைரேகை / வங்கி விவரம்" }
-        ]
-      }
-    ];
-
-    let selected = [];
-    let activeCat = "all";
-
-    function setCategory(catId, btn) {
-      activeCat = catId;
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderAll();
-    }
-
-    function toggleSelect(name) {
-      if (selected.includes(name)) {
-        selected = selected.filter((item) => item !== name);
-      } else {
-        selected.push(name);
-      }
-   
+          { name: "EPF / PF சேவைகள் & வேலைவாய்ப்புப் பதிவு", req: "UAN / பதிவு விவரம், ஆதார்
