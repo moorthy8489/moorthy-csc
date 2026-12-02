@@ -1,1 +1,396 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>மூர்த்தி பொது சேவை மையம் | CSC ID: 566276160014</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #0f3d73;
+      --primary-dark: #092647;
+      --accent: #0d9488;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --text: #111827;
+      --muted: #374151;
+      --border: #cbd5e1;
+      --shadow: 0 8px 24px rgba(15, 61, 115, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Tamil", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .notice-box {
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .notice-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #92400e;
+    }
+
+    .notice-box p {
+      margin: 6px 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #1f2937;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 18px 0 10px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .cat-btn {
+      background: var(--card);
+      color: var(--primary-dark);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      text-align: center;
+      cursor: pointer;
+      min-height: 52px;
+      transition: all 0.15s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .cat-btn:hover,
+    .cat-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .service-name {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .service-cat {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+    }
+
+    .call-btn {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .detail-btn {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .support-card {
+      margin-top: 22px;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .support-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .support-info {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin: 6px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 14px 28px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>மூர்த்தி பொது சேவை மையம்</h1>
+    <div class="badge">CSC ID: 566276160014 | டிஜிட்டல் சேவை &amp; இ-சேவை மையம்</div>
+  </header>
+
+  <main>
+    <section class="notice-box" aria-label="கட்டணப் பிரிப்பு மற்றும் சட்ட அறிவிப்பு">
+      <h2>முக்கிய அறிவிப்பு — கட்டணப் பிரிப்பு &amp; உரையாடல் பதிவு</h2>
+      <p>1. கட்டணப் பிரிப்பு: அரசு நிர்ணயித்த கட்டணம் (Government Fee) தனித்தனியாகவும், மையத்தின் ஆவணப் பதிவு / சேவைக் கட்டணம் (CSC Service Fee) தனித்தனியாகவும் வெளிப்படையாகக் கணக்கிடப்படும்.</p>
+      <p>2. அழைப்புகள் &amp; உரையாடல் பதிவு அறிவிப்பு: சேவை தரம், ஆவணத் துல்லியம் மற்றும் வாடிக்கையாளர் பாதுகாப்பிற்காக மையத்துடன் மேற்கொள்ளப்படும் தொலைபேசி அழைப்புகள் மற்றும் உரையாடல்கள் பதிவு (Record) செய்யப்படலாம்.</p>
+    </section>
+
+    <div class="section-title">சேவைப் பிரிவுகள் (7 Categories — 35+ Sub-Services)</div>
+    <div class="cat-grid" id="categoryButtons"></div>
+
+    <div class="section-title" id="subTitle">அனைத்துச் சேவைகளும்</div>
+    <div class="sub-grid" id="servicesList"></div>
+
+    <section class="support-card" id="support">
+      <h2>Customer Support — வாடிக்கையாளர் உதவி மையம்</h2>
+      <p class="support-info">மையத்தின் பெயர்: மூர்த்தி பொது சேவை மையம் (CSC ID: 566276160014)</p>
+      <p class="support-info">உதவி / முன்பதிவு எண்: <a href="tel:9600508800" style="color:#0f3d73;font-weight:900;">9600508800</a></p>
+      <p class="support-info">சேவை விதிமுறை: அரசுக் கட்டணம் மற்றும் மையச் சேவைக் கட்டணம் தெளிவாகத் தெரிவிக்கப்படும்; அழைப்புகள் பதிவு செய்யப்படலாம்.</p>
+    </section>
+  </main>
+
+  <footer>
+    © மூர்த்தி பொது சேவை மையம் | CSC ID: 566276160014
+  </footer>
+
+  <script>
+    const categories = [
+      {
+        id: "all",
+        name: "அனைத்தும் (All)",
+        items: []
+      },
+      {
+        id: "revenue",
+        name: "வருவாய்த் துறை (Revenue)",
+        items: [
+          "வருமானச் சான்றிதழ் (Income Certificate)",
+          "சாதிச் சான்றிதழ் (Community Certificate)",
+          "இருப்பிடச் சான்றிதழ் (Nativity Certificate)",
+          "முதல் பட்டதாரிச் சான்றிதழ் (First Graduate Certificate)",
+          "வாரிசுச் சான்றிதழ் (Legal Heir Certificate)"
+        ]
+      },
+      {
+        id: "land",
+        name: "நிலம் & பத்திரம் (Land)",
+        items: [
+          "பட்டா / சிட்டா விவரம் (Patta / Chitta)",
+          "வில்லங்கச் சான்றிதழ் (Encumbrance Certificate - EC)",
+          "நில அளவை / வரைபடம் (FMB / Land Details)",
+          "பத்திரப் பதிவு முன்பதிவு உதவி (Document Registration Guidance)",
+          "நில உரிமை ஆவணச் சரிபார்ப்பு (Land Record Verification)"
+        ]
+      },
+      {
+        id: "welfare",
+        name: "நலத்திட்டங்கள் (Welfare)",
+        items: [
+          "முதியோர் / விதவை / மாற்றுத்திறனாளி உதவித்தொகை",
+          "தமிழ்நாடு நலவாரியப் பதிவு & புதுப்பித்தல்",
+          "திருமண நிதியுதவித் திட்ட ஆவண உதவி",
+          "உழவர் / தொழிலாளர் நலத் திட்ட விண்ணப்பம்",
+          "மாணவர் கல்வி உதவித்தொகை விண்ணப்பம்"
+        ]
+      },
+      {
+        id: "id-central",
+        name: "அடையாளம் & மத்திய சேவை (ID / Central)",
+        items: [
+          "ஆதார் சேவைகள் & நிலை சரிபார்ப்பு",
+          "பான் கார்டு (PAN Card) புதியது / திருத்தம்",
+          "பாஸ்போர்ட் சேவை முன்பதிவு உதவி",
+          "ஆயுஷ்மான் பாரத் / மத்திய அரசுத் திட்டங்கள்",
+          "டிஜிலாக்கர் & ஆவணப் பதிவிறக்கம்"
+        ]
+      },
+      {
+        id: "ration",
+        name: "ரேஷன் / குடும்ப அட்டை (Ration)",
+        items: [
+          "புதிய ஸ்மார்ட் குடும்ப அட்டை விண்ணப்பம்",
+          "பெயர் சேர்த்தல் / நீக்கல் / முகவரி மாற்றம்",
+          "குடும்பத் தலைவர் மாற்றம் விண்ணப்பம்",
+          "ரேஷன் கார்டு நகல் & நிலை சரிபார்ப்பு",
+          "உறுப்பினர் ஆவண இணைப்பு உதவி"
+        ]
+      },
+      {
+        id: "utility-dtp",
+        name: "பயன்பாடு & DTP / ஜெராக்ஸ் (Utility / DTP)",
+        items: [
+          "மின் கட்டணம் / தண்ணீர் / சொத்து வரி செலுத்துதல்",
+          "DTP டைப்பிங், வடிவமைப்பு & PDF சேவைகள்",
+          "பிரின்ட் அவுட் / ஜெராக்ஸ் / ஸ்கேன் / லேமினேஷன்",
+          "ஆன்லைன் விண்ணப்பப் படிவப் பூர்த்தி",
+          "ஆவண அப்லோட் & நிலை கண்காணிப்பு"
+        ]
+      },
+      {
+        id: "finance",
+        name: "நிதி & காப்பீடு / வங்கி (Finance)",
+        items: [
+          "வங்கி / நிதி சேவை ஆவண வழிகாட்டுதல்",
+          "விபத்து / ஆயுள் / வாகனக் காப்பீட்டு உதவி",
+          "UPI / பணப் பரிவர்த்தனை வழிகாட்டுதல்",
+          "MSME / சிறு வணிகப் பதிவு ஆவண உதவி",
+          "கடன் ஆவணத் தயாரிப்பு & சரிபார்ப்பு"
+        ]
+      }
+    ];
+
+    const allServices = categories
+      .filter((c) => c.id !== "all")
+      .flatMap((c) => c.items.map((title) => ({ title, catName: c.name })));
+
+    const catButtonsEl = document.getElementById("categoryButtons");
+    const servicesListEl = document.getElementById("servicesList");
+    const subTitleEl = document.getElementById("subTitle");
+
+    function renderCategories(activeId) {
+      catButtonsEl.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn" + (cat.id === activeId ? " active" : "");
+        btn.textContent = cat.name;
+        btn.addEventListener("click", () => {
+          renderCategories(cat.id);
+          renderServices(cat.id);
+        });
+        catButtonsEl.appendChild(btn);
+      });
+    }
+
+    function renderServices(catId) {
+      servicesListEl.innerHTML = "";
+      let list = [];
+      if (catId === "all") {
+        subTitleEl.textContent = "அனைத்துச் சேவைகளும் (35+ சேவைகள்)";
+        list = allServices;
+      } else {
+        const found = categories.find((c) => c.id === catId);
+        subTitleEl.textContent = found ? found.name : "சேவைகள்";
+        list = found ? found.items.map((title) => ({ title, catName: found.name })) : [];
+      }
+
+      list.forEach((srv) => {
+        const card = document.createElement("div");
+        card.className = "service-card";
+        card.innerHTML = `
+          <div>
+            <div class="service-cat">${srv.catName}</div>
+            <h3 class="service-name">${srv.title}</h3>
+          </div>
+          <div class="btn-row">
+            <a class="action-btn call-btn" href="tel:9600508800">அழைக்க / விசாரிக்க</a>
+            <button type="button" class="action-btn detail-btn" onclick="alert('சேவை: ${srv.title.replace(/'/g, "\\'")}\\nஅரசுக் கட்டணம் மற்றும் மையச் சேவைக் கட்டணம் தனித்தனியாகத் தெரிவிக்கப்படும்.\\nஅழைப்புகள் பதிவு செய்யப்படலாம்.')">கட்டண விவரம்</button>
+          </div>
+        `;
+        servicesListEl.appendChild(card);
+      });
+    }
+
+    renderCategories("all");
+    renderServices("all");
+  </script>
+</body>
+</html>
 
