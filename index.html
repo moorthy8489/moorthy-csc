@@ -3,578 +3,596 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>மூர்த்தி பொது சேவை மையம் | Moorthy Common Service Center</title>
+  <title>மூர்த்தி பொது சேவை மையம் | CSC ID: 566276160014</title>
   <style>
     :root {
-      --bg: #f6f3ec;
-      --surface: #ffffff;
-      --ink: #18202c;
-      --muted: #556070;
-      --accent: #0f5c4d;
-      --accent-soft: #e6f2ef;
-      --border: #dfd9cc;
-      --warn-bg: #fff8e7;
-      --warn-border: #e6c473;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #e67e22;
+      --whatsapp: #1ebe5d;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
     }
 
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--text);
       line-height: 1.5;
+      padding-bottom: 90px;
     }
 
+    /* Header */
     header {
-      background: var(--accent);
-      color: #ffffff;
-      padding: 18px 16px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 20px 16px 24px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 14px rgba(15, 76, 129, 0.2);
     }
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 16px;
+    .top-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
     }
 
-    .title-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+    header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
     }
 
-    h1 {
-      margin: 0;
-      font-size: 1.35rem;
+    header p {
+      font-size: 13.5px;
+      opacity: 0.92;
+      margin-bottom: 14px;
     }
 
-    .meta-badges {
+    .info-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 8px;
-      font-size: 0.85rem;
+      margin-bottom: 16px;
     }
 
-    .badge {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 4px 10px;
-      border-radius: 999px;
+    .pill {
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
 
+    /* Search Bar */
     .search-box {
-      margin-top: 12px;
+      position: relative;
     }
 
     .search-box input {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 1rem;
-      background: #ffffff;
-      color: var(--ink);
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
-    .nav-bar {
+    /* Container */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Category Tabs */
+    .tabs {
       display: flex;
       gap: 8px;
-      margin: 14px 0;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
     }
 
-    button {
-      cursor: pointer;
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      padding: 9px 14px;
+      border-radius: 20px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-    }
-
-    button.primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    button.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13.5px;
       font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 12px;
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
-    .card {
-      background: var(--surface);
+    /* Category Section */
+    .category-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-    }
-
-    .card p {
-      margin: 0 0 10px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .service-row {
+    .category-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-icon {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: var(--surface);
-      margin-bottom: 8px;
+      background: #e0eefc;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
     }
 
-    .service-info {
-      min-width: 0;
-      flex: 1;
+    .category-header h2 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
     }
 
-    .service-title {
-      font-weight: 600;
-      font-size: 0.95rem;
+    .category-header span {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
     }
 
-    .service-type {
-      font-size: 0.8rem;
+    /* Sub-services List */
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .sub-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .service-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fafcff;
+    }
+
+    .service-info h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .service-info p {
+      font-size: 12px;
       color: var(--muted);
     }
 
     .select-btn {
-      flex-shrink: 0;
+      background: #e8f2fc;
+      color: var(--primary);
+      border: 1px solid #bfd9f5;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    #booking {
-      background: #f6f3ec;
-      color: #18202c;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+    .select-btn.selected {
+      background: var(--whatsapp);
+      color: #fff;
+      border-color: var(--whatsapp);
+    }
+
+    /* Booking Form Box */
+    .booking-box {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px;
       margin-top: 20px;
+      box-shadow: 0 6px 20px rgba(15, 76, 129, 0.1);
     }
 
-    #booking h2 {
-      margin: 0 0 8px;
-      font-size: 1.15rem;
+    .booking-box h2 {
+      font-size: 18px;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
     }
 
-    .field {
-      margin-bottom: 10px;
+    .booking-box p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
 
-    .field label {
-      display: block;
-      font-size: 0.88rem;
+    .selected-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      background: #e0eefc;
+      color: var(--primary-dark);
+      font-size: 12.5px;
       font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
       margin-bottom: 4px;
     }
 
-    .field input,
-    .field textarea {
+    .form-group input, .form-group textarea {
       width: 100%;
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1px solid #c9c2b4;
-      background: #ffffff;
-      color: #18202c;
-      font-size: 0.95rem;
-    }
-
-    .disclaimer-box {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
       border-radius: 10px;
-      padding: 12px;
-      margin-top: 14px;
-      font-size: 0.86rem;
-      color: #3a2e12;
+      font-size: 14.5px;
+      outline: none;
     }
 
-    .disclaimer-box ul {
-      margin: 6px 0 0;
-      padding-left: 18px;
+    .whatsapp-btn {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(30, 190, 93, 0.3);
     }
 
-    .hidden {
-      display: none;
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.06);
+      z-index: 100;
     }
 
-    .pill-tag {
-      display: inline-block;
-      font-size: 0.76rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      margin-bottom: 6px;
+    .bottom-bar span {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .go-form-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="container">
-      <div class="title-row">
-        <h1>மூர்த்தி பொது சேவை மையம்</h1>
-      </div>
-      <div class="meta-badges">
-        <span class="badge">CSC ID: 566276160014</span>
-        <span class="badge">WhatsApp / Pay: 9600508800</span>
-      </div>
-      <div class="search-box">
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="சேவையைத் தேடுங்கள் (உதா: சான்றிதழ், கடன், FASTag, பட்டா, காப்பீடு)..."
-          aria-label="சேவையைத் தேடுங்கள்"
-        />
-      </div>
+    <div class="top-badge">மத்திய & மாநில அரசு அங்கீகாரம் பெற்ற மையம்</div>
+    <h1>மூர்த்தி பொது சேவை மையம்</h1>
+    <p>அனைத்து இ-சேவை, சான்றிதழ்கள், அடையாள அட்டைகள் & நிதி சேவைகள் ஒரே இடத்தில்</p>
+    <div class="info-pills">
+      <div class="pill">CSC ID: 566276160014</div>
+      <div class="pill">WhatsApp / GPay: 9600508800</div>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="சேவையைத் தேடுங்கள் (உதா: சாதி, ஆதார், பான், பட்டா, கடன்)..." onkeyup="filterServices()" />
     </div>
   </header>
 
-  <main class="container">
-    <div class="nav-bar">
-      <button id="homeBtn" class="primary" type="button">அனைத்துப் பிரிவுகள்</button>
-      <button id="goBookingBtn" type="button">புக்கிங் / விசாரணை (<span id="selectedCount">0</span>)</button>
+  <div class="container">
+    <!-- Category Filter Tabs -->
+    <div class="tabs" id="categoryTabs">
+      <button class="tab-btn active" onclick="filterCategory('all', this)">அனைத்துப் பிரிவுகள் (5)</button>
+      <button class="tab-btn" onclick="filterCategory('esevai', this)">இ-சேவை சான்றிதழ்கள்</button>
+      <button class="tab-btn" onclick="filterCategory('idcards', this)">ஆதார் / பான் / ID</button>
+      <button class="tab-btn" onclick="filterCategory('govt', this)">அரசு நலத்திட்டங்கள்</button>
+      <button class="tab-btn" onclick="filterCategory('utility', this)">பில் / டிக்கெட் / DTP</button>
+      <button class="tab-btn" onclick="filterCategory('finance', this)">வங்கி & கடன் சேவை</button>
     </div>
 
-    <section id="main-view">
-      <div id="categoriesGrid" class="grid"></div>
-      <div id="searchResults" class="hidden"></div>
-    </section>
+    <!-- Categories & Subcategories Container -->
+    <div id="servicesContainer"></div>
 
-    <section id="category-view" class="hidden">
-      <div style="margin-bottom: 12px;">
-        <button id="backToMainBtn" type="button">← பிரிவுகளுக்குத் திரும்ப</button>
-      </div>
-      <h2 id="activeCategoryTitle" style="margin: 0 0 4px;"></h2>
-      <p id="activeCategoryDesc" style="margin: 0 0 14px; color: var(--muted);"></p>
-      <div id="servicesList"></div>
-    </section>
+    <!-- Booking / Inquiry Form -->
+    <div class="booking-box" id="bookingSection">
+      <h2>விரைவு புக்கிங் / விசாரணை</h2>
+      <p>தேவையான சேவைகளைத் தேர்ந்தெடுத்து கீழே உங்கள் விவரங்களை உள்ளிடவும்.</p>
 
-    <section id="booking" aria-labelledby="bookingHeading">
-      <h2 id="bookingHeading">முன்பதிவு / விசாரணை படிவம்</h2>
-      <p style="margin: 0 0 10px; font-size: 0.9rem; color: var(--muted);">
-        தேர்ந்தெடுத்த சேவை: <strong id="selectedServiceLabel">ஏதுமில்லை</strong>
-      </p>
-
-      <div class="field">
-        <label for="customerName">உங்கள் பெயர் *</label>
-        <input id="customerName" type="text" placeholder="பெயரை உள்ளிடவும்" />
+      <div class="selected-tags" id="selectedList">
+        <span class="tag" style="background:#f1f5f9; color:#64748b;">சேவை எதுவும் தேர்ந்தெடுக்கப்படவில்லை</span>
       </div>
 
-      <div class="field">
-        <label for="customerPhone">மொபைல் எண் (10 இலக்கம்) *</label>
-        <input id="customerPhone" type="tel" maxlength="10" placeholder="98XXXXXXXX" />
+      <div class="form-group">
+        <label>உங்கள் பெயர் (Name) *</label>
+        <input type="text" id="custName" placeholder="உங்கள் முழுப் பெயரை உள்ளிடவும்" />
       </div>
 
-      <div class="field">
-        <label for="customerNotes">கூடுதல் விவரம் / குறிப்பு</label>
-        <textarea id="customerNotes" rows="2" placeholder="தேவைப்படும் சேவை விவரம் அல்லது ஆவணக் குறிப்பு"></textarea>
+      <div class="form-group">
+        <label>மொபைல் எண் (Mobile Number) *</label>
+        <input type="tel" id="custPhone" placeholder="10 இலக்க மொபைல் எண்" maxlength="10" />
       </div>
 
-      <div class="field">
-        <label>அனுப்பப்படும் WhatsApp செய்தி முன்னோட்டம்</label>
-        <textarea id="messagePreview" rows="5" readonly></textarea>
+      <div class="form-group">
+        <label>கூடுதல் குறிப்பு (விருப்பமிருந்தால்)</label>
+        <textarea id="custNote" rows="2" placeholder="உதா: அவசர விண்ணப்பம் / ஆவண விவரம்"></textarea>
       </div>
 
-      <button id="sendWhatsAppBtn" class="primary" type="button">
-        WhatsApp (9600508800) வழியாக அனுப்பு
+      <button class="whatsapp-btn" onclick="sendWhatsApp()">
+        WhatsApp மூலம் அனுப்பவும் (9600508800)
       </button>
+    </div>
+  </div>
 
-      <div class="disclaimer-box">
-        <strong>முக்கிய கட்டண &amp; தகுதி விதிமுறைகள்:</strong>
-        <ul>
-          <li><strong>கட்டணத் தெளிவு:</strong> அரசுத் துறைக் கட்டணம் / வங்கி அல்லது காப்பீடு தொடர்பான கட்டணம் மற்றும் மையச் சேவைக் கட்டணம் (விண்ணப்பம், ஸ்கேன், பிரிண்ட்) தனித்தனியாக மாறுபடலாம்.</li>
-          <li><strong>உறுதியான ஒப்புதல் இல்லை:</strong> எந்தவொரு சான்றிதழ், மானியம், கடன் (Loan) அல்லது கார்டு (Credit / EMI Card) ஆகியவற்றுக்கும் முன்பணம் அல்லது உறுதியான ஒப்புதல் (Guarantee) கிடையாது; அதிகாரப்பூர்வ விதிகள், ஆவணச் சரிபார்ப்பு மற்றும் வங்கி/NBFC/துறை தகுதி அடிப்படையிலேயே முடிவு செய்யப்படும்.</li>
-          <li><strong>நேரடிச் சேவை vs விசாரணை:</strong> மையத்தில் நேரடியாகச் செய்யக்கூடிய சேவைகள் மற்றும் தகுதி/ஆவண அடிப்படையிலான விசாரணைச் சேவைகள் இரண்டும் இப்பட்டியலில் உள்ளன.</li>
-        </ul>
-      </div>
-    </section>
-  </main>
+  <!-- Sticky Bottom Bar -->
+  <div class="bottom-bar">
+    <span id="countText">தேர்ந்தெடுத்த சேவைகள்: 0</span>
+    <button class="go-form-btn" onclick="document.getElementById('bookingSection').scrollIntoView({behavior:'smooth'})">
+      விசாரணைக்குச் செல்ல →
+    </button>
+  </div>
 
   <script>
-    const WHATSAPP_NUMBER = "919600508800";
-
-    const TAXONOMY = [
+    const serviceData = [
       {
-        id: "tn-revenue-civil",
-        title: "தமிழ்நாடு அரசு & வருவாய் / இ-சேவை",
-        mode: "நேரடி விண்ணப்பம் / ஆவணச் சரிபார்ப்பு",
-        desc: "வருவாய், குடிமை மற்றும் தமிழ்நாடு இ-சேவை தொடர்பான முக்கிய விண்ணப்பங்கள்.",
-        services: [
-          "வருமானச் சான்றிதழ் (Income Certificate)",
-          "சாதிச் சான்றிதழ் (Community Certificate)",
-          "இருப்பிடச் சான்றிதழ் (Nativity Certificate)",
-          "முதல் பட்டதாரிச் சான்றிதழ் (First Graduate Certificate)",
-          "சிட்டா / அடங்கல் / வில்லங்கச் சான்று (EC)",
-          "சமூகப் பாதுகாப்பு ஓய்வூதியத் திட்ட விண்ணப்பங்கள்",
-          "இ-சேவை / ஆன்லைன் விண்ணப்பப் பதிவு & நிலைச் சரிபார்ப்பு"
+        id: "esevai",
+        icon: "📜",
+        title: "வருவாய்த் துறை & இ-சேவை சான்றிதழ்கள்",
+        desc: "தமிழ்நாடு அரசு இணையவழி சான்றிதழ்கள் & நில ஆவணங்கள்",
+        items: [
+          { name: "சாதி சான்றிதழ் (Community Certificate)", doc: "ஆதார், ரேஷன் கார்டு, பெற்றோர் சாதி சான்று" },
+          { name: "வருமான சான்றிதழ் (Income Certificate)", doc: "ஆதார், ரேஷன் கார்டு, சம்பள / வருமான விவரம்" },
+          { name: "இருப்பிடச் சான்றிதழ் (Nativity Certificate)", doc: "ஆதார், ரேஷன் கார்டு, பள்ளி மாற்றுச் சான்று" },
+          { name: "முதல் பட்டதாரி சான்றிதழ் (First Graduate)", doc: "ஆதார், குடும்ப உறுப்பினர் கல்வி விவரம்" },
+          { name: "வாரிசு சான்றிதழ் (Legal Heir Certificate)", doc: "இறப்புச் சான்று, வாரிசுகள் ஆதார் & ரேஷன் கார்டு" },
+          { name: "பட்டா / சிட்டா / அ-பதிவேடு & EC", doc: "மாவட்டம், தாலுகா, கிராமம், சர்வே எண்" },
+          { name: "பிறப்பு & இறப்பு சான்றிதழ் பதிவிறக்கம்", doc: "பிறப்பு/இறப்பு தேதி, மருத்துவமனை / ஊர் விவரம்" },
+          { name: "OBC / சிறு குறு விவசாயி சான்றிதழ்", doc: "ஆதார், பட்டா நகல், ரேஷன் கார்டு" }
         ]
       },
       {
-        id: "central-govt",
-        title: "மத்திய அரசு சேவைகள்",
-        mode: "நேரடி விண்ணப்பம் / ஆவணச் சரிபார்ப்பு",
-        desc: "மத்திய அரசுத் துறை மற்றும் பொது சேவை மைய (CSC) தொடர்பான சேவைகள்.",
-        services: [
-          "ஆதார் தொடர்பான ஆன்லைன் சேவை / அப்டேட் வழிகாட்டுதல்",
-          "பான் கார்டு (PAN) புதிய விண்ணப்பம் / திருத்தம்",
-          "ஆயுஷ்மான் பாரத் / சுகாதார அட்டை தொடர்பான சேவை",
-          "PM-KISAN / விவசாயிகள் தொடர்பான விண்ணப்ப உதவி",
-          "MSME / உத்யம் பதிவு (Udyam Registration)",
-          "பாஸ்போர்ட் / பிற மத்திய அரசு ஆன்லைன் விண்ணப்பங்கள்"
+        id: "idcards",
+        icon: "🪪",
+        title: "அடையாள அட்டைகள் (ID Cards & திருத்தங்கள்)",
+        desc: "ஆதார், பான் கார்டு, வாக்காளர் & ரேஷன் கார்டு சேவைகள்",
+        items: [
+          { name: "புதிய பான் கார்டு (New PAN Card - NSDL/UTI)", doc: "ஆதார் கார்டு, 2 புகைப்படம், கையொப்பம்" },
+          { name: "பான் கார்டு திருத்தம் / தொலைந்த கார்டு", doc: "பழைய பான் எண், ஆதார் கார்டு" },
+          { name: "ஆதார் முகவரி மாற்றம் & PVC கார்டு பிரிண்ட்", doc: "ஆதார் எண், இணைக்கப்பட்ட மொபைல் OTP" },
+          { name: "புதிய வாக்காளர் அட்டை & திருத்தம் (Voter ID)", doc: "ஆதார், புகைப்படம், வயது சான்று" },
+          { name: "புதிய ஸ்மார்ட் ரேஷன் கார்டு & பெயர் சேர்த்தல்", doc: "குடும்ப உறுப்பினர் ஆதார், கேஸ் பில்" },
+          { name: "ரேஷன் கார்டு முகவரி மாற்றம் / நீக்கம்", doc: "ஸ்மார்ட் கார்டு எண், மொபைல் OTP" }
         ]
       },
       {
-        id: "banking-loans-cards",
-        title: "வங்கி, கடன், கார்டு & டிஜிட்டல் சேவைகள்",
-        mode: "விசாரணை / தகுதி & ஆவணச் சரிபார்ப்பு",
-        desc: "கடன், கார்டு, காப்பீடு, AePS, BC மற்றும் FASTag தொடர்பான விசாரணை மற்றும் வழிகாட்டுதல்.",
-        services: [
-          "தனிநபர் கடன் / வணிகக் கடன் விசாரணை (Personal / Business Loan)",
-          "வாகனக் கடன் / இதர கடன் விசாரணை",
-          "கிரெடிட் கார்டு / EMI கார்டு தகவல் & விசாரணை",
-          "AePS / வங்கி BC பணப் பரிவர்த்தனை & இருப்புச் சரிபார்ப்பு",
-          "FASTag புதியது / ரீசார்ஜ் & சேவை விசாரணை",
-          "ஆயுள் / வாகன / சுகாதாரக் காப்பீடு விசாரணை"
+        id: "govt",
+        icon: "🏛️",
+        title: "மத்திய & மாநில அரசு நலத்திட்டங்கள்",
+        desc: "விவசாயி, தொழிலாளர், மருத்துவம் & தொழில் பதிவுகள்",
+        items: [
+          { name: "PM-Kisan விவசாயி நிதி உதவி & e-KYC", doc: "ஆதார், பட்டா எண், வங்கி கணக்கு புத்தகம்" },
+          { name: "ஆயுஷ்மான் பாரத் / முதலமைச்சர் மருத்துவ அட்டை", doc: "ரேஷன் கார்டு, ஆதார் கார்டு" },
+          { name: "E-Shram அமைப்புசாரா தொழிலாளர் அட்டை", doc: "ஆதார், வங்கி பாஸ்புக், நாமினி விவரம்" },
+          { name: "முதியோர் / விதவை / மாற்றுத்திறனாளி உதவித்தொகை", doc: "ஆதார், வயது சான்று, வங்கி கணக்கு" },
+          { name: "MSME / Udyam சிறு தொழில் பதிவு சான்று", doc: "ஆதார், பான் கார்டு, தொழில் முகவரி" },
+          { name: "FSSAI உணவு பாதுகாப்பு உரிமம் பதிவு", doc: "ஆதார், பான், கடை புகைப்படம்" }
         ]
       },
       {
-        id: "center-digital",
-        title: "மையத்தின் இதர டிஜிட்டல் சேவைகள்",
-        mode: "நேரடி மையச் சேவை",
-        desc: "பிரிண்ட், ஸ்கேன், ஜெராக்ஸ் மற்றும் ஆன்லைன் படிவ உதவி.",
-        services: [
-          "ஆவண ஸ்கேன், பிரிண்ட் & ஜெராக்ஸ்",
-          "பாஸ்போர்ட் சைஸ் புகைப்படம் / ஆவணத் தயாரிப்பு",
-          "தேர்வு / வேலைவாய்ப்பு / இதர ஆன்லைன் படிவப் பூர்த்தி"
+        id: "utility",
+        icon: "💻",
+        title: "பில் கட்டணம், டிக்கெட் & கம்ப்யூட்டர் சேவைகள்",
+        desc: "ஆன்லைன் கட்டணங்கள், டிக்கெட் முன்பதிவு & ஜெராக்ஸ்",
+        items: [
+          { name: "மின்சாரக் கட்டணம் (TNEB Bill Payment)", doc: "மின் இணைப்பு எண் (Consumer Number)" },
+          { name: "ரயில், பேருந்து & விமான டிக்கெட் முன்பதிவு", doc: "பயணிகள் பெயர், வயது, தேதி & ஊர்" },
+          { name: "பாஸ்போர்ட் விண்ணப்பம் & புதுப்பித்தல்", doc: "ஆதார், பான், 10-ம் வகுப்பு மதிப்பெண் சான்று" },
+          { name: "கலர் / பிளாக் ஜெராக்ஸ், பிரிண்ட் & லேமினேஷன்", doc: "நேரடி & WhatsApp ஆவண பிரிண்ட் வசதி" },
+          { name: "கல்லூரி / வேலைவாய்ப்பு ஆன்லைன் விண்ணப்பம்", doc: "கல்வி சான்றிதழ்கள், புகைப்படம், கையொப்பம்" },
+          { name: "PF பணம் எடுத்தல் & KYC அப்டேட்", doc: "UAN எண், கடவுச்சொல், ஆதார் & வங்கி விவரம்" }
+        ]
+      },
+      {
+        id: "finance",
+        icon: "🏦",
+        title: "வங்கி, கடன் & காப்பீடு சேவைகள் (Loan & Insurance)",
+        desc: "தனிநபர், வணிகக் கடன் விசாரணை, FASTag & இன்சூரன்ஸ்",
+        items: [
+          { name: "தனிநபர் கடன் விசாரணை (Personal Loan)", doc: "ஆதார், பான், 6 மாத வங்கி ஸ்டேட்மெண்ட்" },
+          { name: "வணிகக் கடன் விசாரணை (Business Loan)", doc: "தொழில் சான்று, பான், 1 வருட வங்கி ஸ்டேட்மெண்ட்" },
+          { name: "வாகனக் கடன் (Vehicle Loan Inquiry)", doc: "ஆதார், பான், வருமான சான்று" },
+          { name: "இருசக்கர & நான்கு சக்கர வாகன இன்சூரன்ஸ்", doc: "வாகன RC புத்தகம், பழைய பாலிசி நகல்" },
+          { name: "புதிய FASTag & ரீசார்ஜ் சேவை", doc: "வாகன RC புத்தகம், ஆதார் / பான்" },
+          { name: "ஆதார் மூலம் பணம் எடுத்தல் (AePS Cash Withdrawal)", doc: "ஆதார் எண் & கைரேகை சரிபார்ப்பு" }
         ]
       }
     ];
 
-    let selectedService = "";
+    let selectedServices = [];
+    let currentCategory = "all";
 
-    const mainView = document.getElementById("main-view");
-    const categoryView = document.getElementById("category-view");
-    const categoriesGrid = document.getElementById("categoriesGrid");
-    const searchResults = document.getElementById("searchResults");
-    const searchInput = document.getElementById("searchInput");
-    const activeCategoryTitle = document.getElementById("activeCategoryTitle");
-    const activeCategoryDesc = document.getElementById("activeCategoryDesc");
-    const servicesList = document.getElementById("servicesList");
-    const selectedServiceLabel = document.getElementById("selectedServiceLabel");
-    const selectedCount = document.getElementById("selectedCount");
-    const customerName = document.getElementById("customerName");
-    const customerPhone = document.getElementById("customerPhone");
-    const customerNotes = document.getElementById("customerNotes");
-    const messagePreview = document.getElementById("messagePreview");
+    function renderServices() {
+      const container = document.getElementById("servicesContainer");
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      container.innerHTML = "";
 
-    function buildWhatsAppMessage() {
-      const name = customerName.value.trim() || "(பெயர் குறிப்பிடப்படவில்லை)";
-      const phone = customerPhone.value.trim() || "(எண் குறிப்பிடப்படவில்லை)";
-      const service = selectedService || "(சேவை தேர்ந்தெடுக்கப்படவில்லை)";
-      const notes = customerNotes.value.trim() || "இல்லை";
+      serviceData.forEach(cat => {
+        if (currentCategory !== "all" && cat.id !== currentCategory) return;
 
-      return [
-        "மூர்த்தி பொது சேவை மையம் (CSC ID: 566276160014)",
-        "இது முன்பதிவு / விசாரணை கோரிக்கை மட்டுமே (Final submission / approval subject to document & eligibility check).",
-        "",
-        "தேர்ந்தெடுத்த சேவை: " + service,
-        "பெயர்: " + name,
-        "மொபைல் எண்: " + phone,
-        "குறிப்பு: " + notes,
-        "",
-        "குறிப்பு: அரசு/வங்கி/சேவைக் கட்டணம் மற்றும் மையச் சேவைக் கட்டணம் தனித்தனியாக மாறுபடலாம்; எந்தவொரு சான்றிதழ், கடன் அல்லது கார்டு ஒப்புதலும் ஆவணச் சரிபார்ப்பு மற்றும் அதிகாரப்பூர்வ தகுதி விதிகளுக்கு உட்பட்டது."
-      ].join("\n");
-    }
+        const filteredItems = cat.items.filter(item =>
+          item.name.toLowerCase().includes(query) ||
+          item.doc.toLowerCase().includes(query) ||
+          cat.title.toLowerCase().includes(query)
+        );
 
-    function updatePreview() {
-      messagePreview.value = buildWhatsAppMessage();
-      selectedServiceLabel.textContent = selectedService || "ஏதுமில்லை";
-      selectedCount.textContent = selectedService ? "1" : "0";
-    }
+        if (filteredItems.length === 0) return;
 
-    function selectService(serviceName) {
-      selectedService = serviceName;
-      updatePreview();
-      renderCategories();
-      if (!categoryView.classList.contains("hidden")) {
-        const currentTitle = activeCategoryTitle.textContent;
-        const cat = TAXONOMY.find(c => c.title === currentTitle);
-        if (cat) openCategory(cat.id, false);
-      }
-      if (searchInput.value.trim()) {
-        renderSearch(searchInput.value.trim());
-      }
-    }
-
-    function renderCategories() {
-      categoriesGrid.innerHTML = "";
-      TAXONOMY.forEach(cat => {
         const card = document.createElement("div");
-        card.className = "card";
+        card.className = "category-card";
+
+        let itemsHtml = filteredItems.map(item => {
+          const isSelected = selectedServices.includes(item.name);
+          return `
+            <div class="service-item">
+              <div class="service-info">
+                <h3>${item.name}</h3>
+                <p>தேவை: ${item.doc}</p>
+              </div>
+              <button class="select-btn ${isSelected ? 'selected' : ''}" onclick="toggleService('${item.name.replace(/'/g, "\\'")}')">
+                ${isSelected ? '✓ தேர்வு' : '+ தேர்ந்தெடு'}
+              </button>
+            </div>
+          `;
+        }).join("");
+
         card.innerHTML = `
-          <span class="pill-tag">${cat.mode}</span>
-          <h3>${cat.title}</h3>
-          <p>${cat.desc}</p>
-          <button type="button" class="primary">சேவைகளைப் பார்க்க (${cat.services.length})</button>
-        `;
-        card.querySelector("button").addEventListener("click", () => openCategory(cat.id, true));
-        categoriesGrid.appendChild(card);
-      });
-    }
-
-    function openCategory(catId, scrollTop = true) {
-      const cat = TAXONOMY.find(c => c.id === catId);
-      if (!cat) return;
-
-      mainView.classList.add("hidden");
-      categoryView.classList.remove("hidden");
-      activeCategoryTitle.textContent = cat.title;
-      activeCategoryDesc.textContent = `${cat.desc} — ${cat.mode}`;
-      servicesList.innerHTML = "";
-
-      cat.services.forEach(srv => {
-        const isSel = selectedService === srv;
-        const row = document.createElement("div");
-        row.className = "service-row";
-        row.innerHTML = `
-          <div class="service-info">
-            <div class="service-title">${srv}</div>
-            <div class="service-type">${cat.mode}</div>
+          <div class="category-header">
+            <div class="cat-icon">${cat.icon}</div>
+            <div>
+              <h2>${cat.title} (${filteredItems.length})</h2>
+              <span>${cat.desc}</span>
+            </div>
           </div>
-          <button type="button" class="select-btn ${isSel ? "selected" : ""}">
-            ${isSel ? "தேர்ந்தெடுக்கப்பட்டது" : "தேர்ந்தெடு"}
-          </button>
+          <div class="sub-grid">${itemsHtml}</div>
         `;
-        row.querySelector("button").addEventListener("click", () => {
-          selectService(srv);
-          document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
-        });
-        servicesList.appendChild(row);
-      });
-
-      if (scrollTop) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }
-
-    function renderSearch(query) {
-      const q = query.toLowerCase();
-      const matches = [];
-      TAXONOMY.forEach(cat => {
-        cat.services.forEach(srv => {
-          if (srv.toLowerCase().includes(q) || cat.title.toLowerCase().includes(q)) {
-            matches.push({ srv, mode: cat.mode, category: cat.title });
-          }
-        });
-      });
-
-      if (!q) {
-        searchResults.classList.add("hidden");
-        categoriesGrid.classList.remove("hidden");
-        return;
-      }
-
-      categoriesGrid.classList.add("hidden");
-      searchResults.classList.remove("hidden");
-      searchResults.innerHTML = `<h3 style="margin: 0 0 10px;">தேடல் முடிவுகள் (${matches.length})</h3>`;
-
-      if (matches.length === 0) {
-        searchResults.innerHTML += `<p style="color: var(--muted);">பொருந்தும் சேவை எதுவும் கிடைக்கவில்லை. கீழே உள்ள படிவத்தில் உங்கள் தேவையைக் குறிப்பிட்டு விசாரிக்கலாம்.</p>`;
-        return;
-      }
-
-      matches.forEach(item => {
-        const isSel = selectedService === item.srv;
-        const row = document.createElement("div");
-        row.className = "service-row";
-        row.innerHTML = `
-          <div class="service-info">
-            <div class="service-title">${item.srv}</div>
-            <div class="service-type">${item.category} • ${item.mode}</div>
-          </div>
-          <button type="button" class="select-btn ${isSel ? "selected" : ""}">
-            ${isSel ? "தேர்ந்தெடுக்கப்பட்டது" : "தேர்ந்தெடு"}
-          </button>
-        `;
-        row.querySelector("button").addEventListener("click", () => {
-          selectService(item.srv);
-          document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
-        });
-        searchResults.appendChild(row);
+        container.appendChild(card);
       });
     }
 
-    document.getElementById("homeBtn").addEventListener("click", () => {
-      categoryView.classList.add("hidden");
-      mainView.classList.remove("hidden");
-      searchInput.value = "";
-      renderSearch("");
-    });
+    function filterCategory(catId, btn) {
+      currentCategory = catId;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderServices();
+    }
 
-    document.getElementById("backToMainBtn").addEventListener("click", () => {
-      categoryView.classList.add("hidden");
-      mainView.classList.remove("hidden");
-    });
+    function filterServices() {
+      renderServices();
+    }
 
-    document.getElementById("goBookingBtn").addEventListener("click", () => {
-      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
-    });
+    function toggleService(name) {
+      if (selectedServices.includes(name)) {
+        selectedServices = selectedServices.filter(s => s !== name);
+      } else {
+        selectedServices.push(name);
+      }
+      updateSelectedUI();
+      renderServices();
+    }
 
-    searchInput.addEventListener("input", (e) => {
-      categoryView.classList.add("hidden");
-      mainView.classList.remove("hidden");
-      renderSearch(e.target.value);
-    });
+    function updateSelectedUI() {
+      const list = document.getElementById("selectedList");
+      const countText = document.getElementById("countText");
+      countText.innerText = `தேர்ந்தெடுத்த சேவைகள்: ${selectedServices.length}`;
 
-    [customerName, customerPhone, customerNotes].forEach(el => {
-      el.addEventListener("input", updatePreview);
-    });
-
-    document.getElementById("sendWhatsAppBtn").addEventListener("click", () => {
-      const phoneDigits = customerPhone.value.replace(/\D/g, "");
-      if (!customerName.value.trim()) {
-        alert("தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்.");
-        customerName.focus();
+      if (selectedServices.length === 0) {
+        list.innerHTML = `<span class="tag" style="background:#f1f5f9; color:#64748b;">சேவை எதுவும் தேர்ந்தெடுக்கப்படவில்லை</span>`;
         return;
       }
-      if (phoneDigits.length !== 10) {
-        alert("தயவுசெய்து சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.");
-        customerPhone.focus();
+
+      list.innerHTML = selectedServices.map(s => `<span class="tag">✓ ${s}</span>`).join("");
+    }
+
+    function sendWhatsApp() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const note = document.getElementById("custNote").value.trim();
+
+      if (selectedServices.length === 0) {
+        alert("தயவுசெய்து குறைந்தது ஒரு சேவையையாவது தேர்ந்தெடுக்கவும்.");
         return;
       }
-      const text = encodeURIComponent(buildWhatsAppMessage());
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    });
+      if (!name || phone.length < 10) {
+        alert("தயவுசெய்து உங்கள் பெயர் மற்றும் 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.");
+        return;
+      }
 
-    renderCategories();
-    updatePreview();
+      const servicesText = selectedServices.map((s, i) => `${i + 1}. ${s}`).join("\n");
+      const message = `வணக்கம் *மூர்த்தி பொது சேவை மையம்*,\n\n*பெயர்:* ${name}\n*மொபைல்:* ${phone}\n\n*தேவையான சேவைகள்:*\n${servicesText}\n${note ? `\n*குறிப்பு:* ${note}` : ""}\n\n(CSC ID: 566276160014)`;
+
+      const url = `https://wa.me/919600508800?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    renderServices();
   </script>
 </body>
-  </html>
-  
+</html>
